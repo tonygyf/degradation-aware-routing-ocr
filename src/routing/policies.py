@@ -1,8 +1,5 @@
 from __future__ import annotations
 
-from typing import Protocol
-
-from src.detection.types import Region
 from src.evaluation.metrics import cer
 from src.routing.features import FEATURE_NAMES, features
 
@@ -64,15 +61,3 @@ class LearnedRouter:
                 intercepts=[x.tolist() for x in model.intercepts_],
             )
         return state
-
-
-class DegradationRouter(Protocol):
-    """C: add image-only brightness/noise/blur features, train-only calibration."""
-
-    def score(self, ocr: dict, degradation: dict[str, float]) -> float: ...
-
-
-class RegionBudgetRouter(Protocol):
-    """D: select region IDs under a declared cost budget; implementation deferred."""
-
-    def select(self, regions: list[Region], budget_units: float) -> list[str]: ...

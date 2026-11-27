@@ -1,9 +1,9 @@
 """Replay the published internal Cal candidates without selecting a new policy."""
 
 import argparse
-import json
 from pathlib import Path
 
+from scripts._report_io import write_report
 from src.datasets.manifest import load_manifest, sha256
 from src.evaluation.baseline import lambda_sensitivity, replay_calibration, replay_development
 
@@ -27,6 +27,7 @@ def main():
         "evaluation_source_sha256": {
             str(path): sha256(path)
             for path in (
+                Path("scripts/_report_io.py"),
                 Path("src/evaluation/baseline.py"),
                 Path("src/evaluation/ccocr.py"),
                 Path("src/routing/confroute.py"),
@@ -40,10 +41,7 @@ def main():
         report["paper_cal_count_matches"] = len(rows) == 87
     if args.lambda_sensitivity:
         report["lambda_sensitivity"] = lambda_sensitivity(rows)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x", encoding="utf-8") as handle:
-        json.dump(report, handle, ensure_ascii=False, indent=2)
-        handle.write("\n")
+    write_report(args.output, report)
 
 
 if __name__ == "__main__":

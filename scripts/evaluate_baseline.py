@@ -1,9 +1,9 @@
 """Evaluate real paired internal test observations, without asserting author identity."""
 
 import argparse
-import json
 from pathlib import Path
 
+from scripts._report_io import write_report
 from src.datasets.manifest import load_manifest, sha256
 from src.evaluation.baseline import evaluate
 
@@ -28,10 +28,7 @@ def main():
         ),
         **evaluate(rows),
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x", encoding="utf-8") as output:
-        json.dump(report, output, ensure_ascii=False, indent=2)
-        output.write("\n")
+    write_report(args.output, report)
 
 
 if __name__ == "__main__":

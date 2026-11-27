@@ -1,10 +1,10 @@
 """Compute supplementary diagnostics from completed external observations."""
 
 import argparse
-import json
 from collections import Counter
 from pathlib import Path
 
+from scripts._report_io import write_report
 from src.datasets.manifest import load_manifest, sha256
 from src.evaluation.ccocr import evaluate
 from src.evaluation.ccocr_diagnostics import diagnostics
@@ -34,10 +34,7 @@ def main():
         "systems": metrics,
         **diagnostics(records),
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x", encoding="utf-8") as handle:
-        json.dump(report, handle, ensure_ascii=False, indent=2)
-        handle.write("\n")
+    write_report(args.output, report)
 
 
 if __name__ == "__main__":
